@@ -363,5 +363,125 @@ function fitIns(){place();document.querySelectorAll(".ins").forEach(b=>{let f=13
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fitIns();setTimeout(fitIns,400);});
 })();
 </script>
-<script>document.getElementById('counter').textContent='01 / '+String(document.querySelectorAll('.slide').length).padStart(2,'0');</script><a href="../index.html" aria-label="Volver al inicio" title="Volver al inicio" style="position:fixed;left:8px;top:8px;z-index:99999;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#000080;border:1px solid #fff;border-radius:6px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5L9 3l6.5 5.5M4.5 7.5V15h9V7.5"/></svg></a></body>
+<script>document.getElementById('counter').textContent='01 / '+String(document.querySelectorAll('.slide').length).padStart(2,'0');</script><style>/* común a todos: el botón de inicio del sitio, abajo a la izquierda y de 44 px en lectura */
+body.lectura .inicio { top: auto !important; bottom: 13px !important; left: 13px !important; width: 44px !important; height: 44px !important; }
+</style><style>/* Vista de lectura de las presentaciones antiguas (#stage-wrap 1600×900). Proporciones de la skill: letra 13 · 17 · 27 · 44, espacios de Fibonacci,
+   márgenes de 21-55 px, una columna bajo 700 px. Reglas propias de cada informe: <slug>.css */
+html:has(> body.lectura) { height: auto; background: #EBEBEB; }
+body.lectura { height: auto; overflow: visible; background: #EBEBEB; --px: clamp(21px, 5vw, 55px);
+  --f1: 14px; --f2: clamp(16px, 15px + .25vw, 18px); --f3: clamp(17px, 16px + .25vw, 19px); --f4: 20px; --f5: 22px; --f6: 27px; --f7: 34px; --f8: clamp(38px, 9vw, 60px); --f9: clamp(55px, 14vw, 80px);
+  --s4: 21px; --s5: 21px; --s6: 34px; --s7: 34px; }
+.lectura #viewport { position: static; overflow: visible; }
+.lectura #stage-wrap { position: static; width: auto; height: auto; max-width: 1180px; margin: 0 auto; transform: none !important; box-shadow: none; display: flex; flex-direction: column; gap: 8px; }
+.lectura :is(#chrome, .nav-zone, #btnFs, .no-lectura) { display: none !important; }
+body:not(.lectura) .solo-lectura { display: none !important; }
+.lectura .slide { position: relative; inset: auto; opacity: 1; visibility: visible; transition: none; width: auto; height: auto; min-width: 0; padding: 34px var(--px) 34px; overflow: hidden; scroll-margin-top: 0; }
+.lectura .slide > * { max-width: 100%; }
+.lectura :is(.hd, .bd, .ft, .back) { position: static; inset: auto; width: auto; height: auto; }
+.lectura .hd h2 { max-width: none; font-size: var(--f6); line-height: 1.15; } .lectura .hd p { margin-top: 13px; max-width: 62ch; }
+.lectura .bd { margin-top: 26px; } .lectura .ft { margin-top: 26px; flex-wrap: wrap; gap: 5px 21px; } .lectura .back { margin-top: 13px; min-height: 44px; }
+.lectura :is(.split, .split.r, .dt, .ins, .grid2, .grid3, .grid4) { height: auto; }
+.lectura :is(.idc, .pcol) { overflow: visible; }
+.lectura :is(.lnk, .back2) { min-height: 44px; }
+/* una tabla ancha se desplaza dentro de su caja, nunca la página */
+.lectura .tabla { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; } body:not(.lectura) .tabla { display: contents; }
+.lectura .tabla.ancha::before { content: 'Deslice para ver más columnas →'; display: block; position: sticky; left: 0; width: max-content; font-size: 13px; font-weight: 600; color: #0000FF; margin-bottom: 8px; }
+.lectura .l14 { font-size: 14px !important; line-height: 1.45; }
+/* portada y separadores */
+.lectura .slide.cover { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 34px; } .lectura .cv-mod { left: auto; right: 0; top: 0; width: min(55%, 340px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; opacity: .7; } .lectura .cv-mod i { height: auto; box-sizing: border-box; aspect-ratio: 1; }
+.lectura .slide.cover .cv2 { z-index: 1; }
+.lectura .cv-logo { position: relative; left: auto; top: auto; width: 160px; height: auto; align-self: flex-start; } .lectura .cv2 { position: relative; left: auto; top: auto; width: auto; }
+.lectura .slide.part { min-height: 45svh; display: flex; flex-direction: column; justify-content: flex-end; } .lectura .part .pt2 { position: relative; inset: auto; } .lectura .part .pn2 { right: 13px; top: 34px; font-size: 160px; }
+/* índice y contenido, a mano en una barra inferior */
+.lectura #topbar { top: auto; bottom: 13px; right: 13px; padding: 0; } .lectura #topbar .btn { min-height: 44px; padding: 0 16px; font-size: 14px; box-shadow: 0 3px 12px rgba(6,9,45,.18); }
+.lectura #overview { padding: 21px var(--px) 89px; } .lectura .ov { min-height: 44px; } .lectura .ov .n, .lectura .ov .t { font-size: 14px; } .lectura #ovtitle span { font-size: 14px; }
+.lectura .ag button { min-height: 44px; }
+@media (max-width: 899px) { .lectura #ovgrid { grid-template-columns: repeat(2, 1fr); } .lectura .steps { grid-template-columns: 1fr; } }
+@media (max-width: 699px) {
+  .lectura :is(.split, .split.r, .dt, .grid2, .grid3, .grid4, .dl3 .row, .fl .it, .in) { grid-template-columns: minmax(0, 1fr); }
+  .lectura :is(.dl3 .row, .fl .it, .in) { gap: 8px; } .lectura #ovgrid { grid-template-columns: 1fr; }
+  .lectura .sb .r { grid-template-columns: 1fr auto; gap: 5px 13px; } .lectura .sb .b { grid-column: 1 / -1; }
+  .lectura .ag button { grid-template-columns: 1fr 28px; } .lectura .ag .pp { display: none; }
+}
+@media print { .solo-lectura { display: none !important; } }
+</style><style>/* evidencia-consejos: tarjetas, tablas con barras y matrices */
+.lectura .bd p.pd { font-size: var(--f2) !important; line-height: 1.5; }
+.lectura .q4 span { font-size: 17px; } .lectura .ldr i { font-size: 17px; } .lectura .ldr span { font-size: 16px; }
+.lectura .hd p:has(.st) { line-height: 2.2; }
+/* las columnas se reparten según el contenido; barras y cifras en una línea */
+.lectura col[style] { width: auto !important; }
+.lectura .t3 td:has(> .bar) { white-space: nowrap; }
+.lectura [data-id=comp] .t3 .bar { display: block; margin-bottom: 5px; }
+.lectura [data-id=trib] .t3 td.sm { min-width: 170px; }
+.lectura .cab { display: none; }
+/* matrices: se desplazan en su caja con la primera columna fija */
+.lectura :is([data-id=estr], [data-id=amb]) .t3 :is(td, th):first-child { position: sticky; left: 0; z-index: 1; background: #fff; min-width: 140px; }
+.lectura [data-id=estr] .t3 th.c { min-width: 96px; }
+@media (max-width: 899px) {
+  .lectura :is(.q4, .ldr) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
+  .lectura .two { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  /* cruce con la matriz (6 columnas): una ficha por fila; la fila de la Hoja1 al margen */
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 :is(tbody, td) { display: block; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 thead { display: none; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 tr { display: grid; grid-template-columns: 55px repeat(2, minmax(0, 1fr)); gap: 8px 21px; padding: 13px 0; border-bottom: 1px solid #E3E5EC; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 td { border: 0; padding: 0; font-size: 16px !important; line-height: 1.45; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 td:first-child { grid-row: span 3; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 td.b { grid-column: span 2; font-size: 17px !important; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 .cab { display: block; font-size: 13px; font-weight: 700; color: var(--mute); }
+}
+@media (max-width: 699px) {
+  .lectura :is(.q4, .ldr) { grid-template-columns: minmax(0, 1fr); }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 tr { grid-template-columns: minmax(0, 1fr); }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 td:first-child { grid-row: auto; font-size: 13px !important; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 td:first-child .cab { display: inline; margin-right: 5px; }
+  .lectura :is([data-id=cr1], [data-id=cr2]) .t3 td.b { grid-column: auto; margin-top: -8px; }
+  /* las demás tablas de texto también como fichas */
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 :is(tbody, tr, td) { display: block; }
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 thead { display: none; }
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 tr { padding: 13px 0; border-bottom: 1px solid #E3E5EC; }
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 td { border: 0; padding: 0; font-size: 16px !important; line-height: 1.45; text-align: left; }
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 td + td { margin-top: 8px; }
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 td.b { font-size: 17px !important; }
+  .lectura :is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba]) .t3 .cab { display: block; font-size: 13px; font-weight: 700; color: var(--mute); }
+  /* sesiones del ciclo: dato a la derecha de su nombre */
+  .lectura [data-id=comp] .t3 td:not(.b) { display: flow-root; margin-top: 5px; }
+  .lectura [data-id=comp] .t3 .cab { float: left; width: 40%; padding-right: 8px; line-height: 1.3; white-space: normal; }
+  .lectura [data-id=comp] .t3 .bar { display: inline-block; margin: 0 5px 0 0; }
+}
+</style><script>// Presentaciones antiguas: misma regla que deck.js de la skill. Donde la lámina entera se vería pequeña, body.lectura las pone una bajo otra.
+(() => {
+  const q = new URLSearchParams(location.search), forced = q.has('lectura') ? true : q.has('diapositivas') ? false : null, L = [...document.querySelectorAll('.slide')];
+  document.querySelectorAll('.slide table').forEach(t => { if (!t.parentElement.closest('table, .tabla')) { const d = document.createElement('div'); d.className = 'tabla'; t.replaceWith(d); d.append(t); } });
+  let leer = false, mover = true;
+  const activa = () => L.find(s => s.classList.contains('active'));
+  // letra mínima de lectura: lo que quede bajo 13,5 px sube a 14 (no toca los SVG)
+  const legible = on => { document.querySelectorAll('.l14').forEach(e => e.classList.remove('l14'));
+    if (on) document.querySelectorAll('.slide *').forEach(e => { if (!(e instanceof SVGElement) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13.5) e.classList.add('l14'); }); };
+  const mira = () => {
+    const k = Math.min(innerWidth / 1600, innerHeight / 900), dedo = matchMedia('(hover: none) and (pointer: coarse)').matches, si = forced ?? (innerHeight > innerWidth || k < (dedo ? 0.7 : 0.5));
+    if (si === leer) return;
+    if (!si) { const v = L.findIndex(s => s.getBoundingClientRect().bottom > innerHeight / 3); mover = false; if (v >= 0) go(v); mover = true; }
+    leer = si; document.body.classList.toggle('lectura', si); legible(si);
+    dispatchEvent(new CustomEvent('lectura', { detail: si }));  // para los gráficos que deban redibujarse
+    document.querySelectorAll('.tabla').forEach(t => t.classList.toggle('ancha', si && t.scrollWidth > t.clientWidth + 8));
+    if (si && activa() !== L[0]) activa().scrollIntoView();
+  };
+  // cambiar de lámina (menú, índice, vínculos) se vuelve desplazarse hasta ella
+  new MutationObserver(() => { if (leer && mover) activa()?.scrollIntoView(); }).observe(document.getElementById('stage-wrap'), { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: false });
+  const _go = window.go; window.go = n => { const a = activa(); _go(n); if (leer && activa() === a) a.scrollIntoView(); };
+  addEventListener('keydown', e => { if (leer && ['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) e.stopImmediatePropagation(); }, true);
+  // con el dedo, en la vista de diapositivas: deslizar cambia de lámina
+  let x0 = null; addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  addEventListener('touchend', e => { if (leer || x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) window.go(cur + (d < 0 ? 1 : -1)); });
+  addEventListener('resize', mira); mira(); document.fonts?.ready.then(() => legible(leer));
+})();
+</script><script>// tablas que en el teléfono se leen como fichas: cada dato lleva el nombre de su columna
+document.querySelectorAll(':is([data-id=comp], [data-id=trib], [data-id=ejes], [data-id=bre], [data-id=seba], [data-id=cr1], [data-id=cr2]) table.t3').forEach(t => {
+  const h = [...t.tHead.rows[0].cells].map(c => c.textContent.trim());
+  for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => {
+    if (c.classList.contains('b') || !c.textContent.trim()) return;
+    const s = document.createElement('span'); s.className = 'solo-lectura cab'; s.textContent = h[i]; c.prepend(s);
+  });
+});
+</script><a class="inicio" href="../index.html" aria-label="Volver al inicio" title="Volver al inicio" style="position:fixed;left:8px;top:8px;z-index:99999;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#000080;border:1px solid #fff;border-radius:6px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5L9 3l6.5 5.5M4.5 7.5V15h9V7.5"/></svg></a></body>
 </html>

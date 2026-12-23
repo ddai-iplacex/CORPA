@@ -62,7 +62,19 @@ svg.ok{color:var(--navy)}svg.fa{color:var(--blue)}
 .vac{padding:26px 0;color:var(--ink2)}.vac b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 footer{border-top:1px solid var(--rule);color:var(--ink2);font-size:13px;padding:14px 0 28px}footer p{max-width:120ch;margin:0 0 5px}
 @media(max-width:1080px){.dos{grid-template-columns:1fr;gap:22px}.gr{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.w{padding-left:16px;padding-right:16px}header .w{flex-wrap:wrap;gap:12px}.vis{margin-left:0;width:100%}.vis button{flex:1}.gr{grid-template-columns:1fr 1fr}.fil label,.fil input,.fil select{width:100%}.fil label span{width:74px}.mat col.e{width:120px}.mat th{font-size:0}.mat th::before{content:attr(data-c);font-size:12px}.det dl{grid-template-columns:1fr;gap:2px}.det dd{margin-bottom:8px}}
+/* teléfonos y tablets: controles de 44 px, texto de 13 px o más, matriz con desplazamiento propio y la lista en tarjetas */
+@media(max-width:899px){body{font-size:16px}.w{padding-left:21px;padding-right:21px}.dos{grid-template-columns:minmax(0,1fr)}header .w>a{display:block;padding:8px 0}
+.vis button,.lim,.chip,.mas{min-height:44px}.lim[hidden]{display:none}.fil select,.fil input{height:44px;font-size:16px}.tem button{min-height:44px}.gr .por{font-size:14px}
+.mbox{overflow-x:auto;margin-top:8px}.mat{min-width:700px;margin:0}.mat th{font-size:13px}.mat col.e{width:160px}.mat td,.mat button{height:44px}.mat button{font-size:15px}
+.mat td.e button{white-space:normal;line-height:1.2;height:auto;min-height:44px;padding:4px 8px}.mat th.e,.mat td.e{position:sticky;left:0;z-index:1;background:#fff}
+.hoja{overflow:visible}.lis{min-width:0}.lis thead{display:none}.lis,.lis tbody,.lis td{display:block}.lis td{padding:0;border:0}
+.lis tr.f,.lis tr.det{display:grid;gap:5px 21px;padding:13px 8px;margin:0 -8px;border-bottom:1px solid var(--rule)}.lis tr.ab{background:#F8F9FD;border-bottom:0}
+.lis.acc tr.f{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"g g" "a a" "e q"}.lis.acc td:nth-child(1){grid-area:g}.lis.acc td:nth-child(2){grid-area:a}.lis.acc td:nth-child(3){grid-area:e}.lis.acc td:nth-child(4){grid-area:q}
+.lis.ses tr.f{grid-template-columns:repeat(7,minmax(0,1fr))}.lis.ses td.g{grid-column:span 2}.lis.ses td:nth-child(2){grid-column:span 3}.lis.ses td:nth-child(3){grid-column:span 2}
+.lis td.c{text-align:left}.lis td.c::before{content:attr(data-c);display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+.exp,.exp.li{display:block;-webkit-line-clamp:none;overflow:visible;padding:11px 0}.exp+br{display:none}.det td:first-child{display:none}.det td{padding:0!important}}
+@media(max-width:699px){.w{padding-left:16px;padding-right:16px}header .w{flex-wrap:wrap;gap:12px}.vis{margin-left:0;width:100%}.vis button{flex:1}.gr{grid-template-columns:1fr 1fr}.fil label,.fil input,.fil select{width:100%}.fil label span{width:74px;flex:none}.det dl{grid-template-columns:1fr;gap:2px}.det dd{margin-bottom:8px}
+.mat col.e{width:150px}.lis.acc tr.f{grid-template-columns:1fr;grid-template-areas:"g" "a" "e" "q"}.lis.ses tr.f{grid-template-columns:repeat(3,minmax(0,1fr))}.lis.ses td.g,.lis.ses td:nth-child(2),.lis.ses td:nth-child(3),.lis.ses td:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.fil,.vis,.mas{display:none}}
 </style></head><body>
@@ -71,7 +83,7 @@ footer{border-top:1px solid var(--rule);color:var(--ink2);font-size:13px;padding
 <form class="fil" onsubmit="return false"><div class="w"><label><span>Consejo</span><select id="fk"><option value="">Todos</option><option value="Sectorial">Consejo Sectorial</option><option value="Titulados">Consejo de Titulados</option><option value="Empleadores">Reunión de Empleadores</option></select></label>
 <label><span>Año</span><select id="fy"></select></label><label><span>Buscar</span><input id="fq" type="search" placeholder="Palabra, línea o código"></label><button type="button" class="lim" hidden>Quitar filtros</button></div></form>
 <main class="w"><section><h2>¿Qué hay que hacer ahora?</h2><p class="res" id="res"></p><div class="prop" id="prop" aria-hidden="true"></div><div class="gr" id="gr"></div></section>
-<div class="dos"><section><h2>¿En qué Escuela?</h2><table class="mat" id="mat"></table></section><section><h2 id="tt"></h2><div class="tem" id="tem"></div><p class="dato" id="dato"></p></section></div>
+<div class="dos"><section><h2>¿En qué Escuela?</h2><div class="mbox"><table class="mat" id="mat"></table></div></section><section><h2 id="tt"></h2><div class="tem" id="tem"></div><p class="dato" id="dato"></p></section></div>
 <section><div class="cab" id="cab" aria-live="polite"></div><div class="hoja" id="hoja"></div></section></main>
 <footer><div class="w"><p>Accionables y temas se extrajeron de forma automática de actas y fichas: cada Escuela debe validarlos. «Verificar» significa que el documento dice que se aplicó, no que esté comprobado.</p>
 <p>Plazos del borrador del instructivo 2026, aún sin aprobar: acta a 5 días hábiles, ficha a 10 y cierre dentro del ciclo anual. Cierre: ficha de cierre o anexo «Mejoras y ajustes aplicados» con contenido.</p></div></footer>
@@ -125,7 +137,7 @@ function pinta(){
   $('#cab').innerHTML = `<h2>${F.length} ${acc ? (F.length===1?'accionable':'accionables') : (F.length===1?'sesión':'sesiones')}</h2>` + ch.map(([k,t]) => `<button class="chip" data-id="q-${k}" data-quita="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)}${X}</button>`).join('');
   $('.lim').hidden = !ch.length;
   $('#hoja').innerHTML = !F.length ? '<div class="vac"><b>No hay resultados con estos filtros</b>Quita uno de los filtros de arriba o usa «Quitar filtros».</div>' :
-    '<table class="lis"><thead><tr>' + (acc ? '<th style="width:200px">Qué hacer</th><th>Accionable</th><th style="width:235px">Escuela y sesión</th><th style="width:170px">Quién y cuándo</th>' : '<th style="width:200px">Qué hacer</th><th>Escuela y línea</th><th>Consejo y fecha</th>' + DOC.map(d => `<th class="c">${d.replace(' de retroalimentación','')}</th>`).join('') + '<th class="c">Accionables</th>') + '</tr></thead><tbody>' +
+    '<table class="lis ' + st.v + '"><thead><tr>' + (acc ? '<th style="width:200px">Qué hacer</th><th>Accionable</th><th style="width:235px">Escuela y sesión</th><th style="width:170px">Quién y cuándo</th>' : '<th style="width:200px">Qué hacer</th><th>Escuela y línea</th><th>Consejo y fecha</th>' + DOC.map(d => `<th class="c">${d.replace(' de retroalimentación','')}</th>`).join('') + '<th class="c">Accionables</th>') + '</tr></thead><tbody>' +
     F.slice(0, st.n).map(acc ? filaA : filaS).join('') + '</tbody></table>' + (F.length > st.n ? `<button class="mas" data-id="mas">Ver ${Math.min(24, F.length-st.n)} más de ${F.length-st.n}</button>` : '');
   ['k','y'].forEach(k => $('#f'+k).value = st[k]);
   if (foco) { const x = document.querySelector(`[data-id="${CSS.escape(foco)}"]`); if (x) x.focus({preventScroll:true}); }
@@ -135,7 +147,7 @@ function filaA(r){ const o = st.open === r.i, falta = (r.r === 'Sí' ? 'Menciona
   return `<tr class="f${o?' ab':''}" data-o="${r.i}"><td class="g">${pt(r.g)}${GR()[r.g][0]}</td><td><button class="exp" data-id="o-${r.i}" aria-expanded="${o}">${esc(r.d)}</button><span class="s2">${r.m}${r.x > 1 ? ` · se repite en ${r.x} sesiones` : ''}</span></td><td>${esc(r.s.e)}<br><span class="s2">${esc(lin(r.s))} · ${fecha(r.s.f)}</span></td><td class="s2">${falta}</td></tr>` +
   (o ? `<tr class="det"><td></td><td colspan="3"><dl><dt>Qué corresponde</dt><dd><b>${GR()[r.g][2]}</b></dd>${r.d.length > 150 ? `<dt>Texto completo</dt><dd>${esc(r.d)}</dd>` : ''}<dt>De dónde viene</dt><dd>${r.t==='Ajuste comprometido'?'Ficha de retroalimentación':'Acta'} del ${cons(r.s.k)}, sesión ${r.c}</dd><dt>Documentos</dt><dd>${docs(r.s)}</dd><dt>Carpeta propuesta</dt><dd class="s2">${esc(r.s.p)}</dd></dl></td></tr>` : ''); }
 function filaS(r){ const o = st.open === r.c, a = o ? FILAS.acc.filter(x => x.c === r.c) : [];
-  return `<tr class="f${o?' ab':''}" data-o="${r.c}"><td class="g">${pt(r.g)}${GR()[r.g][0]}</td><td><button class="exp li" data-id="o-${r.c}" aria-expanded="${o}">${esc(r.e)}</button><br><span class="s2">${esc(lin(r))}</span></td><td>${cons(r.k)}<br><span class="s2">${fecha(r.f)}</span></td>${r.m.map(v => `<td class="c">${ic(v)}</td>`).join('')}<td class="c">${r.n}</td></tr>` +
+  return `<tr class="f${o?' ab':''}" data-o="${r.c}"><td class="g">${pt(r.g)}${GR()[r.g][0]}</td><td><button class="exp li" data-id="o-${r.c}" aria-expanded="${o}">${esc(r.e)}</button><br><span class="s2">${esc(lin(r))}</span></td><td>${cons(r.k)}<br><span class="s2">${fecha(r.f)}</span></td>${r.m.map((v,i) => `<td class="c" data-c="${DOC[i].replace(' de retroalimentación','')}">${ic(v)}</td>`).join('')}<td class="c" data-c="Accionables">${r.n}</td></tr>` +
   (o ? `<tr class="det"><td></td><td colspan="9"><dl><dt>Qué corresponde</dt><dd><b>${GR()[r.g][2]}</b></dd><dt>Situación</dt><dd>${esc(r.q)}${r.x?' (el cierre está en el anexo de la ficha)':''}</dd><dt>Carpeta propuesta</dt><dd class="s2">${esc(r.p)}</dd><dt>Accionables</dt><dd>${a.length ? '<ul>' + a.map(x => `<li>${pt(x.g)}<b>${D.grupos.acc[x.g][0]}:</b> ${esc(x.d.length>260 ? x.d.slice(0,260)+'…' : x.d)}</li>`).join('') + '</ul>' : 'No hay accionables escritos en el acta ni en la ficha.'}</dd></dl></td></tr>` : ''); }
 const pon = o => { Object.assign(st, {open:'', n:INI.n}, o); pinta(); };
 $('#fy').innerHTML = '<option value="">Todos</option>' + [...new Set(D.sesiones.map(s => s.f.slice(0,4)))].sort().reverse().map(y => `<option>${y}</option>`).join('');
@@ -151,4 +163,9 @@ document.addEventListener('click', ev => { const b = ev.target.closest('button')
   else if (b.classList.contains('lim')) { $('#fq').value = ''; pon({...INI}); }
   else if (b.classList.contains('mas')) { st.n += 24; pinta(); } });
 pinta();
-</script></body></html>
+// vista de lectura del sitio (teléfonos y tablets verticales); en computador no hace nada
+const LEC = matchMedia('(max-width:899px)'), lec = () => document.body.classList.toggle('lectura', LEC.matches);
+LEC.addEventListener('change', lec); lec();
+</script><style>/* común a todos: el botón de inicio del sitio, abajo a la izquierda y de 44 px en lectura */
+body.lectura .inicio { top: auto !important; bottom: 13px !important; left: 13px !important; width: 44px !important; height: 44px !important; }
+</style></body></html>
